@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # rockpi-penta-pi5-fix install script
 # Fixes the rockpi-penta package for Raspberry Pi 5 running Debian Trixie (gpiod v2)
 # Also patches fan control to read SSD temperatures instead of CPU temperature.
@@ -19,16 +19,15 @@ if [ ! -f /usr/bin/rockpi-penta/fan.py ]; then
   echo "rockpi-penta does not appear to be installed."
   echo "Please install it first:"
   echo ""
-  echo "  sudo apt install wget"
-  echo "  wget https://github.com/radxa/rockpi-penta/releases/download/v0.2.2/rockpi-penta-0.2.2.deb"
-  echo "  sudo apt install -y ./rockpi-penta-0.2.2.deb"
+  echo "  curl -JLO https://github.com/radxa/rockpi-penta/releases/download/v0.2.2/rockpi-penta-0.2.2.deb"
+  echo "  sudo apt install ./rockpi-penta-0.2.2.deb"
   echo ""
   exit 1
 fi
 
 # Install smartmontools (required for SSD temp reading)
 echo "[1/4] Installing smartmontools..."
-apt install -y smartmontools
+apt install smartmontools
 
 # Back up original files
 echo "[2/4] Backing up original files..."
@@ -39,8 +38,8 @@ echo "  Backups saved as fan.py.bak and misc.py.bak"
 # Copy patched files
 echo "[3/4] Applying patches..."
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cp "$SCRIPT_DIR/patches/fan.py" /usr/bin/rockpi-penta/fan.py
-cp "$SCRIPT_DIR/patches/misc.py" /usr/bin/rockpi-penta/misc.py
+cp "$SCRIPT_DIR/fan.py" /usr/bin/rockpi-penta/fan.py
+cp "$SCRIPT_DIR/misc.py" /usr/bin/rockpi-penta/misc.py
 
 # Copy recommended config (only if user hasn't already customised it)
 if [ ! -f /etc/rockpi-penta.conf ]; then
