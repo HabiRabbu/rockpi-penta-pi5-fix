@@ -19,8 +19,7 @@ if [ ! -f /usr/bin/rockpi-penta/fan.py ]; then
   echo "rockpi-penta does not appear to be installed."
   echo "Please install it first:"
   echo ""
-  echo "  sudo apt install wget"
-  echo "  wget https://github.com/radxa/rockpi-penta/releases/download/v0.2.2/rockpi-penta-0.2.2.deb"
+  echo "  curl -JLO https://github.com/radxa/rockpi-penta/releases/download/v0.2.2/rockpi-penta-0.2.2.deb"
   echo "  sudo apt install -y ./rockpi-penta-0.2.2.deb"
   echo ""
   exit 1
