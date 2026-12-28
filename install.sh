@@ -20,7 +20,7 @@ if [ ! -f /usr/bin/rockpi-penta/fan.py ]; then
   echo "Please install it first:"
   echo ""
   echo "  curl -JLO https://github.com/radxa/rockpi-penta/releases/download/v0.2.2/rockpi-penta-0.2.2.deb"
-  echo "  sudo apt install -y ./rockpi-penta-0.2.2.deb"
+  echo "  sudo apt install ./rockpi-penta-0.2.2.deb"
   echo ""
   exit 1
 fi
