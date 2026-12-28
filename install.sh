@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # rockpi-penta-pi5-fix install script
 # Fixes the rockpi-penta package for Raspberry Pi 5 running Debian Trixie (gpiod v2)
 # Also patches fan control to read SSD temperatures instead of CPU temperature.
