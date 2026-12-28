@@ -27,7 +27,7 @@ fi
 
 # Install smartmontools (required for SSD temp reading)
 echo "[1/4] Installing smartmontools..."
-apt install -y smartmontools
+apt install smartmontools
 
 # Back up original files
 echo "[2/4] Backing up original files..."
